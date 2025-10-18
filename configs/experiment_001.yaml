@@ -1,0 +1,12 @@
+# 实验001配置，继承基础配置并且覆盖大部分参数
+default:
+  -base
+
+training:
+  epochs: 15
+  learning_rate: 0.002
+  hidden_size: 512
+  dropout_rate: 0.3
+
+logging:
+  experiment_name: "mnist_experiment_001"

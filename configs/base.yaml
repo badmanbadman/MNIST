@@ -1,0 +1,39 @@
+# 基础配置
+project:
+  name: "mnist-classification"
+  version: "1.0.0"
+
+data:
+  dataset_name: "MNIST"
+  data_dir: "./data"
+  batch_size: 128
+  num_workers: 4
+  train_val_split: 0.8
+  shuffle: true  # 是否打乱数据
+
+model:
+  name: "MNISTModel"
+  input_size: 784
+  hidden_size: 256
+  num_classes: 10
+  dropout_rate: 0.2
+
+training:
+  device: "cpu" # auto, cuda or cpu
+  epochs: 2
+  learning_rate: 0.001
+  optimizer: "adam"
+  scheduler: "step"
+  gamma: 0.1 #Gamma（伽马）是一个在多学科中广泛使用的符号，在图像处理中控制亮度校正，在机器学习中作为SVM核函数的关键超参数，在强化学习中作为衡量未来奖励重要性的折扣因子。
+  early_stopping_patience: 5
+
+logging:
+  level: "INFO"
+  log_dir: "./output/logs"
+  use_tensorbodard: true
+  experiment_name: "mnist_experiment"
+
+output:
+  model_dir: "./outputs/models"
+  visualization_dir: "./outputs/visualizations"
+  save_best_only: true
